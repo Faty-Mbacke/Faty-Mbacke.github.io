@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Faty Mbacké Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#140c08);--ink:light-dark(#22140d,#f6ece2);--soft:light-dark(#6b5446,#c9b5a5);--choc:light-dark(#2e1a12,#24150e);--gold:#e3a43a;--gold2:light-dark(#fbf1df,#2a1c12);--lab:light-dark(#1f8fb0,#5cc3df);--line:light-dark(#eadccb,#3a2a20);--card:light-dark(#fffaf3,#1d130d)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(36px,5.4vw,60px);font-weight:800}
+h2{font-size:clamp(28px,3.6vw,40px);font-weight:700}
+h3{font-size:20px;font-weight:700}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(40px,5vw,80px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;padding:12px max(5vw,16px)}
+.logo{font-family:Sora,sans-serif;font-weight:800;font-size:18px;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo i{width:30px;height:30px;border-radius:9px;background:var(--gold);display:grid;place-items:center;font-style:normal;color:#2e1a12;font-size:14px}
+.links{display:flex;flex-wrap:wrap;gap:4px}
+.links a{text-decoration:none;font-size:15px;padding:8px 10px;border-radius:8px;color:var(--soft)}
+.links a:hover,.links a:focus-visible{color:var(--ink);background:var(--gold2)}
+.hero{padding-bottom:0}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px 56px;align-items:end}
+.role{font-size:19px;color:var(--soft);margin-top:14px;font-weight:500}
+.pitch{font-size:17px;max-width:60ch}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:12px;font-weight:600;text-decoration:none;border:2px solid var(--choc)}
+:root[data-theme=dark] .btn,.btn{border-color:light-dark(#2e1a12,#f6ece2)}
+.btn.main{background:var(--gold);border-color:var(--gold);color:#2e1a12}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible,.links a:focus-visible,.chip:focus-visible{outline:3px solid var(--lab);outline-offset:2px}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.facts span{font-size:14px;padding:5px 12px;border-radius:99px;background:var(--gold2);white-space:nowrap}
+.scene{margin-top:36px;background:var(--choc);position:relative;height:clamp(240px,30vw,360px);overflow:hidden}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+@keyframes roll{to{transform:translateX(-120px)}}
+.belt{animation:roll 4s linear infinite}
+@media(prefers-reduced-motion:reduce){.belt{animation:none}.btn:hover{transform:none}}
+.duo{background:var(--choc);color:#f6ece2;padding-top:8px}
+.duo .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.hat{border-radius:18px;padding:26px;background:#3d2519;display:grid;gap:12px;align-content:start}
+.hat.lab{background:#173f4d}
+.hat h3{font-size:22px}
+.hat p{color:#e9dccf}
+.hat ul{margin:0;padding-left:20px;color:#f6ece2}
+.hat li{margin:4px 0}
+.tag{font-size:14px;font-weight:600;color:var(--gold)}
+.hat.lab .tag{color:#7fd6ec}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 48px;align-items:end;margin-bottom:32px}
+.head p{color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.chip{min-height:44px;padding:0 16px;border-radius:99px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:light-dark(#2e1a12,#f6ece2);color:light-dark(#fff,#2e1a12);border-color:transparent}
+.projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.proj{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:grid;grid-template-rows:auto 1fr}
+.proj[hidden]{display:none}
+.art{height:190px;position:relative}
+.art svg{position:absolute;inset:0;width:100%;height:100%}
+.body{padding:22px 24px 26px;display:grid;gap:12px;align-content:start}
+.meta{font-size:14px;color:var(--soft)}
+.kind{font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;justify-self:start}
+.k-ac{background:#f6e2bd;color:#5a3a0c}
+.k-rd{background:#cdebf4;color:#0d4a5c}
+.proj dl{margin:0;display:grid;gap:8px}
+.proj dt{font-weight:600;font-size:14px}
+.proj dd{margin:0;color:var(--soft)}
+.proj ul{margin:0;padding-left:18px}
+.proj li{margin:3px 0}
+.big{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.big b{font-family:Sora,sans-serif;font-size:34px;color:light-dark(#b9741a,var(--gold));white-space:nowrap}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pills span{font-size:13px;padding:3px 10px;border-radius:8px;border:1px solid var(--line)}
+.path{background:var(--gold2)}
+.tl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 48px}
+.tl h3{margin-bottom:14px;font-size:22px}
+.tl ol{list-style:none;margin:0;padding:0;border-left:3px solid var(--gold)}
+.tl li{position:relative;padding:0 0 22px 22px}
+.tl li::before{content:"";position:absolute;left:-9px;top:6px;width:15px;height:15px;border-radius:50%;background:var(--bg);border:3px solid var(--gold)}
+.tl .when{font-size:14px;color:var(--soft);white-space:nowrap}
+.tl strong{display:block;font-size:17px}
+.tl p{color:var(--soft);font-size:15px}
+.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.box{border:1px solid var(--line);border-radius:18px;padding:22px;background:var(--card)}
+.box h3{font-size:18px;margin-bottom:12px}
+.box ul{margin:0;padding-left:18px}
+.box li{margin:4px 0}
+.lang{display:grid;gap:12px}
+.meter{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:4px}
+.meter i{display:block;height:100%;background:var(--lab);border-radius:99px}
+.contact{background:var(--choc);color:#f6ece2}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px 56px;align-items:center}
+.contact p{color:#e9dccf;margin-top:12px;max-width:52ch}
+.ways{display:grid;gap:12px}
+.way{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:#3d2519;border-radius:14px;padding:14px 18px}
+.way small{display:block;color:#c9b5a5;font-size:13px}
+.way b{font-weight:600;overflow-wrap:anywhere}
+.copy{min-height:44px;padding:0 16px;border-radius:10px;border:0;background:var(--gold);color:#2e1a12;font:600 14px Inter,sans-serif;cursor:pointer}
+footer{background:var(--choc);color:#c9b5a5;font-size:14px;border-top:1px solid #4a3024}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding:18px max(5vw,16px)}
+@media(max-width:900px){.skills{grid-template-columns:repeat(2,minmax(0,1fr))}.skills .box:last-child{grid-column:1/-1}}
+@media(max-width:720px){.hero .top,.head,.contact .wrap,.tl{grid-template-columns:minmax(0,1fr)}.projects,.duo .grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.links a{padding:8px 7px;font-size:14px}.skills{grid-template-columns:minmax(0,1fr)}.hero .top{gap:14px}}
+</style>
+</head>
+<body>
+<nav aria-label="Navigation principale"><div class="wrap">
+  <a class="logo" href="#accueil"><i>FM</i>Faty Mbacké</a>
+  <div class="links"><a href="#profil">Profil</a><a href="#projets">Projets</a><a href="#parcours">Parcours</a><a href="#competences">Compétences</a><a href="#contact">Contact</a></div>
+</div></nav>
+
+<header class="band hero" id="accueil">
+  <div class="wrap top">
+    <div>
+      <h1>Faty Mbacké</h1>
+      <p class="role">Ingénieure agroalimentaire · amélioration continue &amp; formulation</p>
+    </div>
+    <div>
+      <p class="pitch">Trois ans en usine chez Mondelez France et une spécialisation en formulation et data science : je relie ce qui se passe sur la ligne de production à ce qui fait un bon produit.</p>
+      <div class="facts"><span>Nantes</span><span>Mobile France entière</span><span>Anglais B2 · TOEIC 905</span></div>
+      <div class="cta"><a class="btn main" href="#projets">Voir mes projets</a><a class="btn" href="#contact">Me contacter</a></div>
+    </div>
+  </div>
+</header>
+<div class="scene" aria-hidden="true"><svg id="hero"></svg></div>
+
+<section class="band duo" id="profil">
+  <div class="wrap grid">
+    <article class="hat">
+      <span class="tag">Sur le terrain</span>
+      <h3>Amélioration continue</h3>
+      <p>Trois ans d'alternance chez Mondelez France sur une ligne de production de biscuits secs.</p>
+      <ul><li>Suivi du rendement et des pertes d'une ligne</li><li>5S, analyses de causes racines, standards documentaires</li><li>Maintenance autonome</li></ul>
+    </article>
+    <article class="hat lab">
+      <span class="tag">Côté produit</span>
+      <h3>R&amp;D et formulation</h3>
+      <p>Spécialisation ONIRIS en formulation, optimisation organoleptique et data science.</p>
+      <ul><li>Plans d'expériences et analyses physico-chimiques</li><li>Analyse sensorielle et séances de dégustation</li><li>Traitement et interprétation de données (R, Excel)</li></ul>
+    </article>
+  </div>
+</section>
+
+<section class="band" id="projets">
+  <div class="wrap">
+    <div class="head">
+      <h2>Projets choisis</h2>
+      <p>Les visuels sont des illustrations : aucune photo d'usine n'est diffusée.</p>
+    </div>
+    <div class="chips" role="group" aria-label="Filtrer les projets">
+      <button class="chip" id="f-all" data-f="all" aria-pressed="true">Tous</button>
+      <button class="chip" id="f-ac" data-f="ac" aria-pressed="false">Amélioration continue</button>
+      <button class="chip" id="f-rd" data-f="rd" aria-pressed="false">R&amp;D et formulation</button>
+    </div>
+    <div class="projects" id="plist"></div>
+  </div>
+</section>
+
+<section class="band path" id="parcours">
+  <div class="wrap">
+    <div class="head"><h2>Parcours</h2><p>De Dakar à Nantes, avec un retour à Dakar le temps d'un stage en efficacité énergétique, pendant mon alternance.</p></div>
+    <div class="tl">
+      <div><h3>Formation</h3><ol id="edu"></ol></div>
+      <div><h3>Expériences</h3><ol id="exp"></ol></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="competences">
+  <div class="wrap">
+    <div class="head"><h2>Compétences</h2><p>Des méthodes d'usine, des méthodes de labo, et les outils pour mesurer les deux.</p></div>
+    <div class="skills">
+      <div class="box"><h3>Amélioration continue</h3><ul><li>Suivi du rendement global et des pertes</li><li>5S, réduction des gaspillages</li><li>Causes racines : 5P, Ishikawa</li><li>Standards et maintenance autonome</li></ul></div>
+      <div class="box"><h3>R&amp;D et qualité</h3><ul><li>Plans d'expériences</li><li>Analyses physico-chimiques</li><li>Analyse sensorielle</li><li>Attentes consommateurs et marché</li><li>Sécurité alimentaire, hygiène, traçabilité</li></ul></div>
+      <div class="box"><h3>Outils et langues</h3><ul><li>Excel (tableaux croisés dynamiques)</li><li>R (traitement de données, niveau de base)</li></ul>
+        <div class="lang" style="margin-top:16px">
+          <div><b>Français</b> · bilingue (C2)<div class="meter"><i style="width:100%"></i></div></div>
+          <div><b>Anglais</b> · B2, TOEIC 905/990<div class="meter"><i style="width:91%"></i></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Parlons de votre ligne, ou de votre produit</h2>
+      <p>Je cherche un poste en amélioration continue, en production ou en R&amp;D agroalimentaire. Basée à Nantes, je suis mobile dans toute la France.</p>
+    </div>
+    <div class="ways">
+      <div class="way"><div><small>E-mail</small><b>ms.faty31@gmail.com</b></div><button class="copy" id="c-mail" data-v="ms.faty31@gmail.com">Copier</button></div>
+      <div class="way"><div><small>Téléphone</small><b>06 50 37 71 06</b></div><button class="copy" id="c-tel" data-v="06 50 37 71 06">Copier</button></div>
+      <div class="way"><div><small>Localisation</small><b>Nantes · mobile France entière</b></div></div>
+    </div>
+  </div>
+</section>
+<footer><div class="wrap"><span>© 2026 Faty Mbacké</span><span>Ingénieure agroalimentaire, ONIRIS Nantes</span></div></footer>
+
+<script>
+{
+const P=[
+ {k:'ac',t:'Fiabiliser le conditionnement par la maintenance autonome',w:'Mondelez France · projet de fin d\'études',
+  ctx:'Des équipements de conditionnement secondaire avec des arrêts fréquents, et une documentation trop lourde pour être utilisée sur le terrain.',
+  def:'Les opérateurs prennent en charge l\'entretien de premier niveau de leurs machines (nettoyage, inspection, serrage, lubrification) pour repérer les anomalies avant qu\'elles ne provoquent un arrêt.',
+  did:['Coordination du projet avec les équipes de production et animation des réunions de suivi','Conception des supports de maintenance préventive réalisée en autonomie par les équipes','Mise en place des documents de suivi de la maintenance de premier niveau','Suivi des réglages machines pour définir des valeurs de référence','Analyses de recherche des causes racines sur les arrêts machines','Remise au standard de la documentation avec la méthode ELCOMOR'],
+  big:['122 → 41','documents, soit −66 %'],tools:['Maintenance autonome','Valeurs de référence','Causes racines','ELCOMOR','Gestion de projet'],art:'docs'},
+ {k:'rd',t:'Optimiser un produit à double usage, sans surcoût de production',w:'ONIRIS Nantes · projet R&D d\'école',
+  ctx:'Améliorer un produit alimentaire pensé pour deux usages, en gardant le même coût de fabrication.',
+  did:['Construction d\'un plan d\'expériences','Analyses physico-chimiques des formulations','Organisation de séances de dégustation sensorielle','Interprétation des résultats pour orienter la formulation'],
+  tools:['Plan d\'expériences','Analyse sensorielle','Physico-chimie','Data'],art:'sens'},
+ {k:'ac',t:'Comparer des procédés pour réduire la facture électrique',w:'SEDIMA SAS, Dakar · stage · avr.–juil. 2026',
+  ctx:'Un atelier de fabrication de pellets pour l\'alimentation animale, avec plusieurs procédés possibles.',
+  did:['Mesures de consommation électrique de l\'atelier','Comparaison des coûts de plusieurs procédés','Recommandation du procédé le moins coûteux à la direction'],
+  tools:['Mesures terrain','Analyse de coûts','International'],art:'energy'},
+ {k:'ac',lab:'Missions en alternance',t:'Missions au quotidien : rendement de la ligne et organisation des ateliers',w:'Mondelez France · 2023–2026',
+  ctx:'Une ligne de biscuits suivie au quotidien, et deux ateliers (façonnage et conditionnement) à organiser.',
+  did:['Suivi quotidien du rendement global et des pertes nettes','Analyse des 3 principales causes de pertes de la veille et actions correctives','Démarche 5S sur 2 ateliers : moins de gaspillage, flux optimisés','Analyses de causes racines (5P, Ishikawa) sur arrêts et pannes','Création et diffusion de standards aux équipes en 3×8'],
+  tools:['5S','5P','Ishikawa','Standards','Excel'],art:'line'}
+];
+const E=[
+ ['sept. 2023 – sept. 2026','Apprentie ingénieure amélioration continue','Mondelez France, usine de biscuits, La Haie-Fouassière'],
+ ['avr.–juil. 2026','Stagiaire ingénieure, efficacité énergétique','SEDIMA SAS, Dakar (aliments pour animaux). Stage à l\'international réalisé pendant l\'alternance.'],
+ ['avr.–juil. 2023','Employée polyvalente production et conditionnement','Cuisine centrale du CHU de Nantes'],
+ ['nov.–déc. 2021','Opératrice de production (stage ouvrier)','Mag\'m, Geneston']
+];
+const F=[
+ ['2023–2026','Diplôme d\'ingénieure agroalimentaire','ONIRIS Nantes, en alternance. Spécialisation formulation, optimisation organoleptique et data science.'],
+ ['2021–2023','BTSA Sciences et technologies des aliments','ONIRIS Nantes, mention Bien. Projet de fin d\'études (avr.–mai 2023) : mise en place d\'un menu végétarien pour la cuisine centrale du CHU de Nantes. Formulation, essais à petite échelle, dégustations sensorielles puis production à grande échelle.'],
+ ['2021','Baccalauréat scientifique','Lycée Abdoulaye Sadji, Dakar, mention Assez Bien']
+];
+const ART={
+ docs:`<svg viewBox="0 0 400 190" preserveAspectRatio="xMidYMid slice"><rect width="400" height="190" fill="#f6e2bd"/>${Array.from({length:9},(_,i)=>`<rect x="${40+i*4}" y="${40+i*9}" width="120" height="80" rx="6" fill="#fff" stroke="#c99a52" stroke-width="1.5" transform="rotate(${-6+i*1.5} ${100} ${80})"/>`).join('')}<path d="M180 95h50" stroke="#2e1a12" stroke-width="5" stroke-linecap="round"/><path d="M222 82l14 13-14 13" fill="none" stroke="#2e1a12" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>${Array.from({length:3},(_,i)=>`<rect x="${260+i*5}" y="${66+i*10}" width="100" height="70" rx="6" fill="#fff" stroke="#2e1a12" stroke-width="2"/>`).join('')}<path d="M285 120l10 10 22-24" fill="none" stroke="#1f8fb0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+ sens:`<svg viewBox="0 0 400 190" preserveAspectRatio="xMidYMid slice"><rect width="400" height="190" fill="#cdebf4"/>${(()=>{const c=[110,95],r=62,n=6,a=i=>-Math.PI/2+i*2*Math.PI/n;let g='';for(let k=1;k<=3;k++){g+=`<polygon points="${Array.from({length:n},(_,i)=>`${c[0]+Math.cos(a(i))*r*k/3},${c[1]+Math.sin(a(i))*r*k/3}`).join(' ')}" fill="none" stroke="#8cc4d4"/>`}const v1=[.8,.5,.7,.6,.9,.55],v2=[.6,.8,.5,.85,.65,.75];[[v1,'#e3a43a'],[v2,'#1f8fb0']].forEach(([v,col])=>{g+=`<polygon points="${v.map((x,i)=>`${c[0]+Math.cos(a(i))*r*x},${c[1]+Math.sin(a(i))*r*x}`).join(' ')}" fill="${col}" fill-opacity=".35" stroke="${col}" stroke-width="2.5"/>`});return g})()}<path d="M250 40h40v20l25 70a12 12 0 0 1-11 16h-68a12 12 0 0 1-11-16l25-70z" fill="#fff" stroke="#0d4a5c" stroke-width="3"/><path d="M234 112h72l9 22a8 8 0 0 1-8 10h-74a8 8 0 0 1-8-10z" fill="#1f8fb0"/><circle cx="262" cy="125" r="4" fill="#fff"/><circle cx="282" cy="118" r="3" fill="#fff"/><rect x="246" y="32" width="48" height="10" rx="3" fill="#0d4a5c"/><ellipse cx="355" cy="150" rx="22" ry="6" fill="#0d4a5c" opacity=".2"/><path d="M338 105h34l-4 44h-26z" fill="#fff" stroke="#0d4a5c" stroke-width="3"/><path d="M341 120h28l-2 27h-24z" fill="#e3a43a"/></svg>`,
+ line:`<svg viewBox="0 0 400 190" preserveAspectRatio="xMidYMid slice"><rect width="400" height="190" fill="#f6e2bd"/>${[0,1,2,3,4].map(i=>`<rect x="${30+i*30}" y="30" width="24" height="24" rx="5" fill="${i<4?'#2e1a12':'#e3a43a'}"/>`).join('')}<path d="M30 150 L80 135 L130 140 L180 118 L230 112 L280 96 L330 88 L370 74" fill="none" stroke="#b9741a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 150 L80 135 L130 140 L180 118 L230 112 L280 96 L330 88 L370 74 V170 H30Z" fill="#e3a43a" opacity=".3"/><circle cx="370" cy="74" r="8" fill="#2e1a12"/><rect x="200" y="22" width="170" height="40" rx="8" fill="#fff" stroke="#c99a52"/>${[0,1,2].map(i=>`<rect x="${212+i*52}" y="32" width="${40-i*10}" height="20" rx="4" fill="#1f8fb0" opacity="${1-i*.25}"/>`).join('')}</svg>`,
+ energy:`<svg viewBox="0 0 400 190" preserveAspectRatio="xMidYMid slice"><rect width="400" height="190" fill="#cdebf4"/><circle cx="330" cy="50" r="26" fill="#e3a43a"/><path d="M40 160V90l50-25v25l50-25v25l50-25v95z" fill="#0d4a5c"/><rect x="60" y="120" width="20" height="40" fill="#cdebf4"/><path d="M215 60l-22 45h20l-12 42 36-55h-21l13-32z" fill="#e3a43a" stroke="#2e1a12" stroke-width="2.5" stroke-linejoin="round"/>${Array.from({length:22},(_,i)=>{let s=(i*7919)%97;return `<rect x="${260+(s%10)*11}" y="${150-(i%4)*9-(s%3)}" width="9" height="5" rx="2.5" fill="#b9741a" transform="rotate(${s%40-20} ${265+(s%10)*11} ${150-(i%4)*9})"/>`}).join('')}<path d="M248 165h130" stroke="#0d4a5c" stroke-width="3"/></svg>`
+};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pl=document.getElementById('plist');
+pl.innerHTML=P.map(p=>`<article class="proj" data-k="${p.k}"><div class="art" aria-hidden="true">${ART[p.art]}</div><div class="body">
+<span class="kind ${p.k=='ac'?'k-ac':'k-rd'}">${p.lab?esc(p.lab):(p.k=='ac'?'Amélioration continue':'R&amp;D et formulation')}</span>
+<h3>${esc(p.t)}</h3><p class="meta">${esc(p.w)}</p>
+${p.big?`<div class="big"><b>${esc(p.big[0])}</b><span>${esc(p.big[1])}</span></div>`:''}
+<dl><div><dt>Contexte</dt><dd>${esc(p.ctx)}</dd></div>${p.def?`<div><dt>La maintenance autonome, en bref</dt><dd>${esc(p.def)}</dd></div>`:''}<div><dt>Ce que j'ai fait</dt><dd><ul>${p.did.map(d=>`<li>${esc(d)}</li>`).join('')}</ul></dd></div></dl>
+<div class="pills">${p.tools.map(t=>`<span>${esc(t)}</span>`).join('')}</div></div></article>`).join('');
+const tl=(id,a)=>{document.getElementById(id).innerHTML=a.map(r=>`<li><span class="when">${esc(r[0])}</span><strong>${esc(r[1])}</strong><p>${esc(r[2])}</p></li>`).join('')};
+tl('exp',E);tl('edu',F);
+const chips=[...document.querySelectorAll('.chip')];
+chips.forEach(c=>c.addEventListener('click',()=>{chips.forEach(x=>x.setAttribute('aria-pressed',x===c));const f=c.dataset.f;document.querySelectorAll('.proj').forEach(p=>p.hidden=!(f==='all'||p.dataset.k===f))}));
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(b.dataset.v);b.textContent='Copié'}catch(e){b.textContent='Sélectionnez le texte'}setTimeout(()=>b.textContent='Copier',1800)}));
+const s=document.getElementById('hero');
+const draw=()=>{const W=s.clientWidth,H=s.clientHeight;if(!W)return;
+ const by=H*.66,bh=Math.max(18,H*.07);
+ const bis=(x,y,w)=>{const h=w*.62;let d='';for(let i=0;i<3;i++)for(let j=0;j<2;j++)d+=`<circle cx="${x+w*(.28+i*.22)}" cy="${y+h*(.35+j*.3)}" r="${w*.035}" fill="#b9741a"/>`;return `<rect x="${x}" y="${y+4}" width="${w}" height="${h}" rx="${w*.14}" fill="#7a4a1c"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${w*.14}" fill="#e3a43a"/><rect x="${x+4}" y="${y+3}" width="${w-8}" height="${h*.25}" rx="${w*.1}" fill="#f2c46c" opacity=".7"/>${d}`};
+ const bw=Math.min(84,Math.max(54,W*.06));
+ let row='';for(let x=-120;x<W+240;x+=120)row+=bis(x+18,by-bw*.62-2,bw);
+ let rollers='';for(let x=10;x<W;x+=46)rollers+=`<circle cx="${x}" cy="${by+bh/2}" r="${bh*.32}" fill="#1a0e09"/><circle cx="${x}" cy="${by+bh/2}" r="${bh*.12}" fill="#6b4a36"/>`;
+ const fx=Math.max(70,W*.14),fy=H*.12,fh=by-fy-bw*.62-16;
+ const flask=`<g><rect x="${fx-14}" y="${fy}" width="28" height="${fh*.35}" fill="#e9f6fa" opacity=".9"/><path d="M${fx-14} ${fy+fh*.35} L${fx-fh*.4} ${fy+fh} H${fx+fh*.4} L${fx+14} ${fy+fh*.35}Z" fill="#e9f6fa" opacity=".9"/><path d="M${fx-fh*.27} ${fy+fh*.7} L${fx-fh*.4} ${fy+fh} H${fx+fh*.4} L${fx+fh*.27} ${fy+fh*.7}Z" fill="#5cc3df"/><rect x="${fx-20}" y="${fy-8}" width="40" height="12" rx="4" fill="#5cc3df"/><circle cx="${fx-6}" cy="${fy+fh*.82}" r="5" fill="#fff" opacity=".8"/><circle cx="${fx+10}" cy="${fy+fh*.74}" r="3.5" fill="#fff" opacity=".8"/></g>`;
+ const gx=W-Math.max(90,W*.14),gy=H*.3,gr=Math.min(56,H*.16);
+ const gauge=`<g><circle cx="${gx}" cy="${gy}" r="${gr+8}" fill="#3d2519"/><path d="M${gx-gr} ${gy} A${gr} ${gr} 0 0 1 ${gx+gr} ${gy}" fill="none" stroke="#5a3a28" stroke-width="10" stroke-linecap="round"/><path d="M${gx-gr} ${gy} A${gr} ${gr} 0 0 1 ${gx+gr*.6} ${gy-gr*.8}" fill="none" stroke="#e3a43a" stroke-width="10" stroke-linecap="round"/><line x1="${gx}" y1="${gy}" x2="${gx+gr*.5}" y2="${gy-gr*.62}" stroke="#f6ece2" stroke-width="4" stroke-linecap="round"/><circle cx="${gx}" cy="${gy}" r="7" fill="#f6ece2"/>${[0,1,2,3,4].map(i=>`<rect x="${gx-gr+i*(gr*2/5)+2}" y="${gy+gr*.35}" width="${gr*2/5-6}" height="${gr*.3}" rx="3" fill="${i<4?'#f6ece2':'#e3a43a'}" opacity="${i<4?.85:1}"/>`).join('')}</g>`;
+ const pipe=`<path d="M${fx} ${fy+fh+4} V${by-bw*.62-24}" stroke="#5cc3df" stroke-width="4" stroke-dasharray="6 8" stroke-linecap="round"/>`;
+ s.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ s.innerHTML=`<rect width="${W}" height="${H}" fill="#2e1a12"/><rect y="${by+bh}" width="${W}" height="${H-by-bh}" fill="#24150e"/>${pipe}${flask}${gauge}<rect y="${by}" width="${W}" height="${bh}" fill="#4a3024"/><rect y="${by}" width="${W}" height="3" fill="#6b4a36"/>${rollers}<g class="belt">${row}</g>`;
+};
+const ro=new ResizeObserver(draw);ro.observe(s);draw();
+}
+</script>
+</body>
+</html>
